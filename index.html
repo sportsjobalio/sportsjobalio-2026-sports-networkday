@@ -178,8 +178,10 @@
   .notetext .nmsg{color:#222;word-break:keep-all;line-height:1.7}
   .notetext .nstrong{font-weight:bold;margin-top:16px}
   .notetext .nsmall{font-size:13px}
+  .notetext #acct{-webkit-user-select:text;user-select:text}
+  .notetext .copybtn{font-size:11px;padding:1px 6px;margin-left:6px;min-height:0;vertical-align:middle;font-family:inherit;cursor:pointer}
   .notetext .frow{display:flex;align-items:flex-start}
-  .notetext .frow>span{flex-shrink:0}
+  .notetext .frow>span{flex-shrink:0;text-align:left}
   .notetext .nfee{font-size:12px;line-height:1.8;white-space:nowrap}
   /* 오류창 팝업 */
   .err{position:fixed;left:50%;top:50%;width:min(88vw,320px);z-index:80;display:none;transform:translate(-50%,-50%)}
@@ -419,7 +421,7 @@
       <div class="notetext">
         <p class="nline"><b>드레스코드 : RED or GREEN</b><span class="dots"><i class="dot" style="background:#e02020"></i><i class="dot" style="background:#2fa84f"></i></span></p>
         <p class="nmsg nsmall">다양한 분야의 스포츠 실무자들과<br>인사를 나누고, 서로의 경험을 공유하며<br>새로운 인연을 만들어보세요 :)</p>
-        <p class="nmsg nstrong nfee">- 참가비 : 30,000원<br><span class="frow"><span>- 입금 계좌 :&nbsp;</span><span>국민은행 665501-04-029232<br>스포츠잡알리오</span></span></p>
+        <p class="nmsg nstrong nfee">- 참가비 : 30,000원<br><span class="frow"><span>- 입금 계좌 :&nbsp;</span><span><span id="acct">국민은행 665501-04-029232</span><br>스포츠잡알리오 <button type="button" class="btn copybtn" id="copyAcct">계좌 복사</button></span></span></p>
       </div>
     </div>
     <div class="row2"><button class="btn" data-iclose>확인</button></div>
@@ -548,6 +550,21 @@
   });
   document.getElementById('env').addEventListener('click', openLetter);
   document.getElementById('openBtn').addEventListener('click', openLetter);
+
+// 계좌 복사
+(function(){
+  const b=document.getElementById('copyAcct'); if(!b) return;
+  b.addEventListener('click', async ()=>{
+    const num='665501-04-029232';
+    let ok=false;
+    try{ await navigator.clipboard.writeText(num); ok=true; }catch(e){
+      const t=document.createElement('textarea'); t.value=num; t.style.cssText='position:fixed;opacity:0'; document.body.appendChild(t); t.select();
+      try{ ok=document.execCommand('copy'); }catch(_){} t.remove();
+    }
+    b.textContent = ok ? '복사됨 ✓' : '길게 눌러 복사';
+    setTimeout(()=>b.textContent='계좌 복사', 1800);
+  });
+})();
 </script>
 </body>
 </html>
