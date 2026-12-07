@@ -176,7 +176,10 @@
   .dot{display:block;flex-shrink:0;width:18px;height:18px;border-radius:50%;border:2px solid #000;box-shadow:inset -2px -2px 0 rgba(0,0,0,.25),inset 2px 2px 0 rgba(255,255,255,.45)}
   .notetext .nline{font-size:17px;margin-bottom:14px;color:#000080;display:flex;align-items:center;flex-wrap:wrap;line-height:1.4}
   .notetext .nmsg{color:#222;word-break:keep-all;line-height:1.7}
-  .notetext .nstrong{font-weight:bold;margin-top:12px}
+  .notetext .nstrong{font-weight:bold;margin-top:16px}
+  .notetext .nsmall{font-size:13px}
+  .notetext .frow{display:flex;align-items:flex-start}
+  .notetext .nfee{font-size:14px;line-height:1.8}
   /* 오류창 팝업 */
   .err{position:fixed;left:50%;top:50%;width:min(88vw,320px);z-index:80;display:none;transform:translate(-50%,-50%)}
   .err.show{display:block;animation:pop2 .25s steps(3)}
@@ -414,8 +417,8 @@
     <div class="sunken infopaper">
       <div class="notetext">
         <p class="nline"><b>드레스코드 : RED or GREEN</b><span class="dots"><i class="dot" style="background:#e02020"></i><i class="dot" style="background:#2fa84f"></i></span></p>
-        <p class="nmsg">다양한 분야의 스포츠 실무자들과<br>인사를 나누고, 서로의 경험을 공유하며<br>새로운 인연을 만들어보세요 :)</p>
-        <p class="nmsg nstrong">스포츠라는 이름으로 하나 되는<br>즐거운 동창회가 되길 바랍니다!</p>
+        <p class="nmsg nsmall">다양한 분야의 스포츠 실무자들과<br>인사를 나누고, 서로의 경험을 공유하며<br>새로운 인연을 만들어보세요 :)</p>
+        <p class="nmsg nstrong nfee">- 참가비 : 30,000원<br><span class="frow"><span>- 입금 계좌 :&nbsp;</span><span>국민은행 665501-04-029232<br>스포츠잡알리오</span></span></p>
       </div>
     </div>
     <div class="row2"><button class="btn" data-iclose>확인</button></div>
